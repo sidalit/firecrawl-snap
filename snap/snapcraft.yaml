@@ -1,0 +1,57 @@
+name: firecrawl
+base: core26
+version: '0.1.1'
+title: Firecrawl Local
+icon: snap/gui/firecrawl.png
+summary: Scrape, crawl and map websites with Firecrawl Local
+description: |
+  Firecrawl Local converts web pages to Markdown and other formats, crawls
+  sites, maps links and parses documents. It can also serve the Firecrawl
+  API locally without a database or message queue.
+
+  This snap supports static pages, document parsing and the local API.
+  Chromium rendering and the Node.js MCP server are not included.
+  Search and optional fallback use Firecrawl Cloud.
+license: AGPL-3.0-only
+grade: stable
+confinement: strict
+website: https://www.firecrawl.dev
+source-code:
+  - https://github.com/firecrawl/firecrawl/tree/main/apps/local
+  - https://github.com/sidalit/firecrawl-snap
+issues:
+  - https://github.com/firecrawl/firecrawl/issues
+  - https://github.com/sidalit/firecrawl-snap/issues
+contact: https://github.com/sidalit/firecrawl-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  firecrawl:
+    command: bin/firecrawl-local
+    plugs:
+      - desktop
+      - home
+      - network
+      - network-bind
+      - removable-media
+    environment:
+      FIRECRAWL_LOCAL_BROWSER: never
+      FIRECRAWL_LOCAL_HOME: $SNAP_USER_COMMON/.config/firecrawl-local
+      FIRECRAWL_CLI_CREDENTIALS: $SNAP_USER_COMMON/.config/firecrawl-cli/credentials.json
+
+parts:
+  firecrawl:
+    plugin: rust
+    source: https://static.crates.io/crates/firecrawl-local/firecrawl-local-$SNAPCRAFT_PROJECT_VERSION.crate
+    source-type: tar
+    rust-channel: stable
+    build-packages:
+      - cmake
+      - make
+    override-build: |
+      craftctl default
+      install -Dm644 "$CRAFT_PROJECT_DIR/snap/local/LICENSE.firecrawl" \
+        "$CRAFT_PART_INSTALL/share/doc/firecrawl/LICENSE"
