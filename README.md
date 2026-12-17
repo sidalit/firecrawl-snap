@@ -63,4 +63,4 @@ snapcraft pack
 
 ## License
 
-Snap packaging: [MIT](LICENSE).
+Snap packaging: [MIT](https://github.com/sidalit/firecrawl-snap/blob/main/LICENSE).
