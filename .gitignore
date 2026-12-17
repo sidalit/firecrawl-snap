@@ -1,6 +1,5 @@
 *.snap
 *.comp
-parts/
-prime/
-stage/
-.snapcraft/
+/parts/
+/stage/
+/prime/
